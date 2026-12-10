@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Kolo rozwoju//PL
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:kolo-rozwoju-niedziela-21@kolo
+DTSTAMP:20261210T165000Z
+DTSTART:20261213T210000
+DTEND:20261213T211500
+RRULE:FREQ=WEEKLY;BYDAY=SU
+SUMMARY:Koło rozwoju: chwila dla siebie
+DESCRIPTION:Odpowiedz na pytanie tygodnia i dopisz aktywności z tygodnia. Pod koniec miesiąca: przegląd.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Koło rozwoju: chwila dla siebie
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+END:VCALENDAR

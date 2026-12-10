@@ -11,7 +11,7 @@ const files = [];
   for (const f of readdirSync(dir).sort()) {
     const p = join(dir, f);
     if (statSync(p).isDirectory()) walk(p);
-    else if (!skip.has(relative(root, p)) && !f.endsWith('.txt') && !f.endsWith('.ics')) files.push('/' + relative(root, p));
+    else if (!skip.has(relative(root, p)) && !f.endsWith('.txt') && !f.endsWith('.ics')) files.push(relative(root, p));
   }
 })(root);
 const hash = createHash('sha256');
@@ -21,7 +21,8 @@ const version = hash.digest('hex').slice(0, 10);
 export const swSource = `// WYGENEROWANE przez scripts/build-sw.mjs. Nie edytuj ręcznie.
 const VERSION = '${version}';
 const CACHE = 'kolo-' + VERSION;
-const FILES = ${JSON.stringify(['/', ...files], null, 2)};
+// Ścieżki względne wobec sw.js: działa w katalogu głównym (Vercel) i w podkatalogu (GitHub Pages).
+const FILES = ${JSON.stringify(['./', ...files], null, 2)};
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES.map((f) => new Request(f, { cache: 'reload' })))));
@@ -40,7 +41,7 @@ self.addEventListener('fetch', (e) => {
   if (url.origin !== location.origin) return;
   if (req.mode === 'navigate') {
     // strona: najpierw sieć (świeża wersja), bez sieci z pamięci
-    e.respondWith(fetch(req).catch(() => caches.match('/index.html', { ignoreSearch: true })));
+    e.respondWith(fetch(req).catch(() => caches.match('./', { ignoreSearch: true }).then((r) => r || caches.match('index.html'))));
     return;
   }
   e.respondWith(caches.match(req, { ignoreSearch: true }).then((hit) => hit || fetch(req)));

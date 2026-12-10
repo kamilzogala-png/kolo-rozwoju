@@ -17,8 +17,8 @@ async function fontB64(url) {
 }
 async function init() {
   if (!ready) ready = (async () => {
-    if (!window.jspdf) await loadScript('/vendor/jspdf.umd.min.js');
-    const [m, b] = await Promise.all([fontB64('/fonts/Manrope-Medium.ttf'), fontB64('/fonts/Manrope-ExtraBold.ttf')]);
+    if (!window.jspdf) await loadScript(new URL('../../vendor/jspdf.umd.min.js', import.meta.url).href);
+    const [m, b] = await Promise.all([fontB64(new URL('../../fonts/Manrope-Medium.ttf', import.meta.url).href), fontB64(new URL('../../fonts/Manrope-ExtraBold.ttf', import.meta.url).href)]);
     return { m, b };
   })();
   return ready;

@@ -17,7 +17,7 @@ export function ReminderCard() {
         ${HOURS.map((x) => html`<button role="radio" aria-checked=${x === h} class=${'chip soft' + (x === h ? ' on' : '')}
           onClick=${() => update((st) => { st.settings.reminderHour = x; })}>${x}:00</button>`)}
       </div>
-      <a class="btn primary" href=${'/ics/niedziela-' + h + '.ics'} target="_blank" rel="noopener"
+      <a class="btn primary" href=${'ics/niedziela-' + h + '.ics'} target="_blank" rel="noopener"
         onClick=${() => update((st) => { st.settings.reminderAddedAt = todayKey(); })}>Dodaj do Kalendarza</a>
       <p class="muted small">Otworzy się okno Kalendarza. Stuknij „Dodaj wszystko”. Wydarzenie powtarza się co niedzielę i ma alarm.
         ${s.settings.reminderAddedAt ? ' Ostatnio dodane ' + formatDay(s.settings.reminderAddedAt) + '.' : ''}</p>

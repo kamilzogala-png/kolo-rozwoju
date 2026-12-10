@@ -42,7 +42,7 @@ function UpdateBanner() {
   const [waiting, setWaiting] = useState(null);
   useEffect(() => {
     if (!('serviceWorker' in navigator)) return;
-    navigator.serviceWorker.register('/sw.js').then((reg) => {
+    navigator.serviceWorker.register('sw.js').then((reg) => {
       const check = () => { if (reg.waiting && navigator.serviceWorker.controller) setWaiting(reg.waiting); };
       check();
       reg.addEventListener('updatefound', () => {
@@ -51,8 +51,10 @@ function UpdateBanner() {
       });
       document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') reg.update().catch(() => {}); });
     }).catch(() => {});
+    // przeładuj tylko przy aktualizacji (nie przy pierwszej instalacji)
+    const hadController = !!navigator.serviceWorker.controller;
     let reloaded = false;
-    navigator.serviceWorker.addEventListener('controllerchange', () => { if (!reloaded) { reloaded = true; location.reload(); } });
+    navigator.serviceWorker.addEventListener('controllerchange', () => { if (hadController && !reloaded) { reloaded = true; location.reload(); } });
   }, []);
   if (!waiting) return null;
   return html`<button class="banner" style="border:0;width:100%" onClick=${() => waiting.postMessage('skipWaiting')}>

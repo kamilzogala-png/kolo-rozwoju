@@ -37,6 +37,8 @@ node scripts/build-sw.mjs        # po KAŻDEJ zmianie w public/ (nowa wersja off
 npm run serve                    # http://localhost:8080
 node tests/e2e/flow.mjs /tmp/zrzuty   # pełny scenariusz w Chromium (wymaga Playwright)
 node tests/e2e/book.mjs /tmp/zrzuty   # Księga roku + tryb szybki
+node tests/e2e/offline.mjs            # service worker i praca bez sieci
+# pod podkatalogiem jak na Pages: BASE=http://localhost:8081/kolo-rozwoju node tests/e2e/flow.mjs
 ```
 
 Test `sw.test.mjs` nie przejdzie, jeśli zapomnisz przebudować `sw.js`.
@@ -57,10 +59,16 @@ Test `sw.test.mjs` nie przejdzie, jeśli zapomnisz przebudować `sw.js`.
 Własne aktywności: dzień [1, 1], tydzień [3, 2], miesiąc [12, 8].
 Poziom ogólny L wymaga 100·L·(L−1) XP, poziom obszaru 50·L·(L−1). XP liczony zawsze od nowa z wpisów (setne części, podział metodą największej reszty).
 
-## Wdrożenie (Vercel)
+## Wdrożenie
 
-Projekt Vercel połączony z tym repozytorium: framework „Other”, bez polecenia budowania, katalog wyjściowy `public` (ustawione w `vercel.json`).
-Push na `main` = nowa wersja. W aplikacji pojawi się baner „Dostępna nowa wersja”.
+**GitHub Pages (główne):** workflow `.github/workflows/pages.yml` przy każdym pushu na `main` uruchamia testy i publikuje katalog `public/`.
+Adres: https://kamilzogala-png.github.io/kolo-rozwoju/
+Jednorazowo: Settings → Pages → Source: **GitHub Actions** (repozytorium publiczne albo konto GitHub Pro).
+
+Aplikacja używa wyłącznie ścieżek względnych, więc działa też w katalogu głównym domeny.
+**Vercel (opcjonalnie):** `vercel.json` ustawia katalog `public` bez budowania, z nagłówkami cache i bezpieczeństwa.
+
+Po wdrożeniu nowej wersji w aplikacji pojawi się baner „Dostępna nowa wersja”.
 
 ## Licencje
 

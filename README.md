@@ -64,4 +64,4 @@ Push na `main` = nowa wersja. W aplikacji pojawi się baner „Dostępna nowa we
 
 ## Licencje
 
-Preact, htm (MIT), jsPDF (MIT), font Manrope (SIL OFL 1.1, `public/fonts/OFL.txt`).
+Preact (MIT), htm (Apache-2.0), jsPDF (MIT), font Manrope (SIL OFL 1.1, `public/fonts/OFL.txt`).
